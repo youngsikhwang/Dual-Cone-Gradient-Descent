@@ -248,12 +248,12 @@ class DCGD(torch.optim.Optimizer):
 
     @torch.no_grad()
     def step(self, losses):
+        """Apply the selected update and forward its conflict flag."""
         if self.type == 'center':
-            self.step_center(losses)
+            return self.step_center(losses)
         elif self.type == 'avg':
-            self.step_avg(losses)
+            return self.step_avg(losses)
         elif self.type == 'proj':
-            self.step_proj(losses)
+            return self.step_proj(losses)
         else:
             raise NotImplementedError('TBU')
-        return 
